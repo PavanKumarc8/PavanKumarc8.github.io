@@ -23,7 +23,7 @@ A project in `work` without a demo: leave out the `demo` line. `look` picks its 
 
 **Resume.** Upload a new PDF over `assets/Pavan_Kumar_Pattipu_Resume.pdf` with the same name. The viewer picks it up.
 
-After changing `styles.css`, `app.js` or `scene.js`, raise the `?v=2` numbers in `index.html` so browsers fetch the new file.
+After changing `styles.css`, `app.js` or `scene.js`, raise the `?v=3` numbers in `index.html` so browsers fetch the new file.
 
 ## The dots
 

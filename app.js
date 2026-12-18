@@ -1,7 +1,7 @@
 import { createToolHandlers } from "./assets/tool-handlers.js";
 import { parseResponse } from "./assets/triage.js";
 import { makeAssistant } from "./assistant.js";
-import { makeScene } from "./scene.js?v=2";
+import { makeScene } from "./scene.js?v=3";
 
 const D = window.PORTFOLIO;
 const $ = (s, r = document) => r.querySelector(s);

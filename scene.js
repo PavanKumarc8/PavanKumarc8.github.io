@@ -329,8 +329,9 @@ export function makeScene(canvas, stages, { still = false } = {}) {
   const pack = (raw) => {
     const k = raw.length / F, idx = new Uint32Array(N);
     for (let i = 0; i < N; i++) idx[i] = k >= N ? Math.floor((i * k) / N) : i % k;
-    const key = (i) => Math.round(raw[i * F + 1] * 5) * 100 + raw[i * F];
-    const order = [...idx].sort((a, b) => key(a) - key(b));
+    const key = new Float32Array(k);
+    for (let i = 0; i < k; i++) key[i] = Math.round(raw[i * F + 1] * 5) * 100 + raw[i * F];
+    const order = idx.sort((a, b) => key[a] - key[b]);
     const out = new Float32Array(N * F);
     order.forEach((s, i) => { for (let j = 0; j < F; j++) out[i * F + j] = raw[s * F + j]; });
     return out;
@@ -467,6 +468,12 @@ export function makeScene(canvas, stages, { still = false } = {}) {
     addEventListener("scroll", ping, { passive: true }); addEventListener("resize", ping);
     Promise.all(stages.map((s) => load(s.shape))).then(ping);
   }
-  load(stages[0].shape).then(() => requestAnimationFrame(draw));
+  load(stages[0].shape).then(() => {
+    requestAnimationFrame(draw);
+    // build the other objects one by one while the page is idle, so scrolling never waits
+    const rest = stages.slice(1).map((s) => s.shape), idle = window.requestIdleCallback || ((f) => setTimeout(f, 120));
+    const next = () => { const s = rest.shift(); if (s) idle(() => load(s).then(() => setTimeout(next, 60)), { timeout: 1500 }); };
+    if (!still) setTimeout(next, 2500);
+  });
   return { recolour() { readColours(); settled = ""; ping(); }, light(shape, x) { focus[shape] = x; ping(); } };
 }
