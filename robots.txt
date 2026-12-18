@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pavankumarc8.github.io/sitemap.xml
