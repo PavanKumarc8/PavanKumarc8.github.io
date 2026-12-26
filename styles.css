@@ -316,3 +316,5 @@ dialog::backdrop { background: rgb(0 22 24 / .78); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print { #dots, .bar, .to-top { display: none; } }
+
+.story-text { margin-top: .8rem; max-width: 40em; }

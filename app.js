@@ -83,10 +83,22 @@ $("#exp-list").innerHTML = D.experience.map((j) => `
     ${note(j.note)}
   </article>`).join("");
 
-const E = D.education, P = D.patent;
+if (D.story && $("#story-list")) $("#story-list").innerHTML = D.story.map((x) => `
+  <article class="job">
+    <p class="dates">${esc(x.when)}</p>
+    <h3 class="mid">${esc(x.title)}</h3>
+    <p class="story-text">${esc(x.text)}</p>
+  </article>`).join("");
+const roleWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+$("#exp-h").textContent = `${roleWords[D.experience.length] || D.experience.length} roles since 2024`;
+if (D.profiles && $("#c-profiles")) $("#c-profiles").outerHTML = D.profiles.map((p) => `<a href="${safeUrl(p.href)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join("");
+
+const E = D.education, P = D.patent, R = D.research;
 $("#cred-lead").insertAdjacentHTML("beforeend", `
   <article class="lead"><p class="dates">Patent application No. ${esc(P.number)}</p>
     <h3 class="mid">${esc(P.title).replace(/CNN-LSTM/g, '<span style="white-space:nowrap">CNN-LSTM</span>')}</h3><p>${esc(P.text)}</p>${note(P.note)}</article>
+  ${R ? `<article class="lead"><p class="dates">Conference paper, ${esc(R.venue)}</p>
+    <h3 class="mid">${esc(R.title)}</h3><p>${esc(R.text)}</p></article>` : ""}
   <article class="lead"><p class="dates">${esc(E.dates)}</p>
     <h3 class="mid">${esc(E.title)}</h3><p>${esc(E.org)}. ${esc(E.text)}</p></article>`);
 $("#cred-list").innerHTML = `
