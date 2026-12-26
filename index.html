@@ -48,17 +48,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--turmeric); outl
 .page { max-width: 68rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 5rem; }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 1fr; gap: 1rem; padding-bottom: clamp(3rem, 8vw, 6rem); }
-@media (min-width: 1000px) {
-  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0 2.5rem; }
-  .hero .mark { grid-column: 2; grid-row: 1 / span 5; align-self: center; container-type: inline-size; }
-  .hero .mark .caption { text-align: right; margin: .2rem 0 0; }
-  .hero .glyph { font-size: 50cqw; text-align: right; margin: 0; }
-  .hero h1 { white-space: nowrap; }
-}
+.hero { padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 6rem); max-width: 44rem; }
 .glyph {
-  font: 300 clamp(7.5rem, 30vw, 21rem)/1.15 "Noto Serif Telugu", serif;
-  margin: 0 0 0 -.04em; padding-top: .05em; letter-spacing: -.01em; user-select: none; white-space: nowrap;
+  font: 300 clamp(2.4rem, 6vw, 3.4rem)/1.3 "Noto Serif Telugu", serif;
+  display: inline-block; margin: 0 0 .4rem -.03em; padding-top: .05em; letter-spacing: -.01em; user-select: none; white-space: nowrap;
   color: transparent;
   background: linear-gradient(90deg, var(--turmeric) 50%, var(--rule) 50%) 100% 0 / 200% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text;
@@ -66,7 +59,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--turmeric); outl
 }
 @keyframes ink { to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .glyph { background-position: 0 0; } }
-.caption { font-size: .8rem; color: var(--quiet); margin: 0 0 1.4rem; }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; font-weight: 700; letter-spacing: -.025em; margin: 0; }
 .intro { font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.45; max-width: 34rem; margin: .9rem 0 0; color: var(--ink); }
 .status { color: var(--quiet); margin: 1.1rem 0 0; }
@@ -118,7 +110,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 2.4rem; display: grid; 
   </div>
 
   <header class="hero">
-    <div class="mark"><p class="glyph" lang="te" aria-hidden="true">పవన్</p><p class="caption">Pavan, in Telugu</p></div>
+    <p class="glyph" lang="te" title="Pavan, in Telugu" aria-hidden="true">పవన్</p>
     <h1>Pavan Kumar Pattipu</h1>
     <p class="intro">Software engineer in Vijayawada. I build backend services in TypeScript and Node, and I train and test AI models, in English and in Telugu.</p>
     <p class="status">Available for full-time roles in India or remote.</p>
