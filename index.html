@@ -2,193 +2,283 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pavan Kumar Pattipu, backend and AI software engineer</title>
-<meta name="description" content="Software engineer from Vijayawada, India. Production NestJS and PostgreSQL services, an MCP code review agent you can try in the browser, contract work training and evaluating AI models, and Telugu language data work.">
-<link rel="canonical" href="https://pavankumarc8.github.io/">
-<meta name="theme-color" content="#00383c">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Pavan Kumar Pattipu, backend and AI software engineer">
-<meta property="og:description" content="I build backends and check AI’s work. Try my projects in your browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavan Kumar Pattipu, software engineer</title>
+<meta name="claude:search" content="A minimal one-page personal portfolio for a software engineer. Visitors read a short introduction, scan projects, experience, research, certificates and coding profiles, and find contact links. White page, blue-black text, a large yellow Telugu name as the single visual element. Also known as a personal website, resume site or developer homepage.">
+<meta name="description" content="Software engineer in Vijayawada, India. Backend services in TypeScript, NestJS and PostgreSQL, and contract work training and testing AI models in English and Telugu.">
+<meta property="og:title" content="Pavan Kumar Pattipu, software engineer">
+<meta property="og:description" content="Backend services in TypeScript and NestJS. AI training and evaluation in English and Telugu.">
 <meta property="og:url" content="https://pavankumarc8.github.io/">
-<meta property="og:image" content="https://pavankumarc8.github.io/assets/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/face.png" as="image">
-<link rel="stylesheet" href="styles.css?v=4">
-<script>
-  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Pavan Kumar Pattipu","jobTitle":"Software Engineer","url":"https://pavankumarc8.github.io/","image":"https://pavankumarc8.github.io/assets/share.jpg","email":"mailto:pavankumar48903@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Vijayawada","addressRegion":"Andhra Pradesh","addressCountry":"IN"},"alumniOf":"NRI Institute of Technology, Vijayawada","knowsAbout":["NestJS","Node.js","TypeScript","PostgreSQL","Model Context Protocol","AI evaluation"],"sameAs":["https://github.com/PavanKumarc8","https://www.linkedin.com/in/pavan-kumar-pattipu"]}
-</script>
+<link rel="canonical" href="https://pavankumarc8.github.io/">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/sg.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Noto Serif Telugu"; src: url("assets/fonts/telugu-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC; }
+
+:root {
+  --paper: #ffffff;
+  --ink: #14202b;
+  --quiet: #5d6a74;
+  --rule: #e4e7ea;
+  --turmeric: #e3a008;
+  --measure: 40rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { --paper: #0f1820; --ink: #e9edf0; --quiet: #93a0aa; --rule: #24313c; --turmeric: #f2b632; }
+}
+:root[data-theme=dark] { --paper: #0f1820; --ink: #e9edf0; --quiet: #93a0aa; --rule: #24313c; --turmeric: #f2b632; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+}
+a { color: inherit; text-decoration-line: underline; text-decoration-color: var(--turmeric); text-decoration-thickness: .12em; text-underline-offset: .22em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--turmeric); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--turmeric); color: #14202b; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; font-size: .92rem; color: var(--quiet); margin-bottom: clamp(2rem, 6vw, 4.5rem); }
+.top nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--ink); }
+.top nav a:hover { text-decoration: underline; text-decoration-color: var(--turmeric); }
+
+.page { max-width: 68rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 5rem; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr; gap: 1rem; padding-bottom: clamp(3rem, 8vw, 6rem); }
+@media (min-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 0 2.5rem; }
+  .hero .mark { grid-column: 2; grid-row: 1 / span 5; align-self: center; container-type: inline-size; }
+  .hero .mark .caption { text-align: right; margin: .2rem 0 0; }
+  .hero .glyph { font-size: 50cqw; text-align: right; margin: 0; }
+  .hero h1 { white-space: nowrap; }
+}
+.glyph {
+  font: 300 clamp(7.5rem, 30vw, 21rem)/1.15 "Noto Serif Telugu", serif;
+  margin: 0 0 0 -.04em; padding-top: .05em; letter-spacing: -.01em; user-select: none; white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, var(--turmeric) 50%, var(--rule) 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  animation: ink 1.6s cubic-bezier(.65,0,.35,1) .25s forwards;
+}
+@keyframes ink { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .glyph { background-position: 0 0; } }
+.caption { font-size: .8rem; color: var(--quiet); margin: 0 0 1.4rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; font-weight: 700; letter-spacing: -.025em; margin: 0; }
+.intro { font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.45; max-width: 34rem; margin: .9rem 0 0; color: var(--ink); }
+.status { color: var(--quiet); margin: 1.1rem 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 1.6rem 0 0; padding: 0; list-style: none; font-weight: 600; }
+
+/* sections */
+section { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem 2.5rem; padding: 2.4rem 0; border-top: 1px solid var(--rule); }
+h2 { font-size: 1rem; font-weight: 600; margin: .15rem 0 0; color: var(--quiet); letter-spacing: 0; position: sticky; top: 1.5rem; align-self: start; }
+section:hover h2, footer:hover h2 { color: var(--ink); }
+.list { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+.list > li + li { margin-top: 1.7rem; }
+.item-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.item-title { font-weight: 650; font-size: 1.12rem; }
+.when { color: var(--quiet); font-size: .95rem; white-space: nowrap; }
+.item p { margin: .35rem 0 0; }
+.meta { color: var(--quiet); font-size: .95rem; margin-top: .4rem; }
+.about p { margin: 0; max-width: var(--measure); }
+.about p + p { margin-top: .9rem; }
+.compact > li + li { margin-top: .55rem; }
+.compact .item-head .item-title { font-weight: 500; font-size: 1.02rem; }
+.compact a { text-decoration-color: var(--rule); text-decoration-thickness: 1px; }
+.compact a:hover { text-decoration-color: var(--turmeric); text-decoration-thickness: .12em; }
+.plain .item-title { font-weight: 400 !important; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 2.4rem; display: grid; grid-template-columns: 12rem 1fr; gap: 1rem 2.5rem; }
+.contact-big { font-size: clamp(1.5rem, 3.6vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; margin: 0; }
+.contact-big a { text-decoration-thickness: .08em; }
+.copy { font: 600 .95rem/1 inherit; font-family: inherit; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .7rem 1.1rem; margin-top: 1.4rem; cursor: pointer; min-height: 44px; }
+.copy:hover { border-color: var(--turmeric); }
+.fine { color: var(--quiet); font-size: .9rem; margin-top: 2.5rem; }
+
+@media (max-width: 760px) {
+  section, footer { grid-template-columns: 1fr; gap: .8rem; padding: 2rem 0; }
+  h2 { position: static; }
+  .item-head { flex-direction: column; gap: .1rem; }
+}
+@media print {
+  .glyph { color: #c98d00; }
+  a { text-decoration: none; }
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the content</a>
+<main class="page">
 
-<canvas id="dots" aria-hidden="true"></canvas>
-
-<header class="bar">
-  <a class="brand" href="#top">Pavan Kumar</a>
-  <div class="dock">
-    <nav class="links" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#story">Story</a>
-      <a href="#experience">Experience</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="dock-btn wide-only" type="button" data-resume>Resume</button>
-    <button class="dock-btn icon" id="theme" type="button" aria-pressed="false" aria-label="Dim the colours">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
-    </button>
-    <button class="dock-btn hot" id="ask-open" type="button">Ask <span class="more-word">about&nbsp;</span>me</button>
-    <button class="dock-btn icon menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <nav class="menu-panel" id="menu-panel" aria-label="Sections" hidden>
-    <a href="#work">Work</a>
-    <a href="#story">Story</a>
-    <a href="#experience">Experience</a>
-    <a href="#credentials">Credentials</a>
-    <a href="#contact">Contact</a>
-    <button type="button" data-resume>Resume</button>
-  </nav>
-</header>
-
-<main id="main">
-  <section class="hero" id="top" data-chapter data-look="teal" aria-labelledby="headline">
-    <div class="stage" data-shape="face" role="img" aria-label="Portrait of Pavan Kumar Pattipu, drawn in thousands of dots">
-      <img class="plain-photo" src="assets/pavan.webp" width="710" height="735" alt="" loading="lazy">
-    </div>
-    <div class="wrap">
-      <h1 id="headline"></h1>
-      <div class="hero-side">
-        <p class="lede" id="intro"></p>
-        <div class="actions">
-          <a class="btn solid" href="#work">Run my projects</a>
-          <button class="btn line" type="button" data-resume>Read my resume</button>
-        </div>
-        <p class="avail" id="avail"></p>
-      </div>
-    </div>
-  </section>
-
-  <div id="work" role="region" aria-labelledby="work-h">
-    <h2 class="sr" id="work-h">Work you can run</h2>
-    <div id="work-list"></div>
-    <section class="also" data-chapter data-look="mint" aria-labelledby="also-h">
-      <div class="stage" data-shape="wave" aria-hidden="true"></div>
-      <div class="wrap">
-        <h3 class="big" id="also-h">Also on my GitHub</h3>
-        <div class="also-grid">
-          <div>
-            <h4 class="mid">Smaller projects</h4>
-            <ul class="rows" id="more-list"></ul>
-          </div>
-          <div>
-            <h4 class="mid">Latest repositories</h4>
-            <ul class="rows repos" id="repo-list"></ul>
-            <p class="note" id="repo-note"></p>
-            <p><a class="btn line" id="all-repos" target="_blank" rel="noopener">See every repository</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="top">
+    <nav aria-label="Sections"><a href="#work-h">Work</a><a href="#exp-h">Experience</a><a href="#res-h">Research</a><a href="#contact-h">Contact</a></nav>
+    <span class="clock" id="clock">Vijayawada, India</span>
   </div>
 
-  <section id="story" data-chapter data-look="wine" aria-labelledby="story-h">
-    <div class="wrap split">
-      <div class="pin"><div class="stage" data-shape="globe" aria-hidden="true"></div></div>
-      <div>
-        <h2 class="big" id="story-h">My story so far</h2>
-        <div id="story-list"></div>
-      </div>
+  <header class="hero">
+    <div class="mark"><p class="glyph" lang="te" aria-hidden="true">పవన్</p><p class="caption">Pavan, in Telugu</p></div>
+    <h1>Pavan Kumar Pattipu</h1>
+    <p class="intro">Software engineer in Vijayawada. I build backend services in TypeScript and Node, and I train and test AI models, in English and in Telugu.</p>
+    <p class="status">Available for full-time roles in India or remote.</p>
+    <ul class="links">
+      <li><a href="mailto:pavankumar48903@gmail.com">Email</a></li>
+      <li><a href="https://github.com/PavanKumarc8">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/pavan-kumar-pattipu">LinkedIn</a></li>
+      <li><a href="assets/Pavan_Kumar_Pattipu_Resume.pdf">Resume</a></li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="about-h" class="about">
+    <h2 id="about-h">About</h2>
+    <div>
+      <p>I grew up speaking Telugu in Vijayawada and studied computer science, with a focus on AI and machine learning, at NRI Institute of Technology. My final-year work on image captioning became a patent application and a paper accepted at IEEE EAIC 2025.</p>
+      <p>At BONbLOC I went from graduate intern to associate software engineer in six months and owned a multi-tenant messaging service end to end. Since July 2026 I’ve worked on contract teaching and testing AI models. Right now I’m learning how models are served on GPUs: CUDA, vLLM and quantisation.</p>
     </div>
   </section>
 
-  <section id="experience" data-chapter data-look="cobalt" aria-labelledby="exp-h">
-    <div class="wrap split">
-      <div class="pin"><div class="stage" data-shape="steps" aria-hidden="true"></div></div>
-      <div>
-        <h2 class="big" id="exp-h">Five roles since 2024</h2>
-        <div id="exp-list"></div>
-      </div>
-    </div>
+  <section aria-labelledby="work-h">
+    <h2 id="work-h">Work</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="item-head"><a class="item-title" href="https://github.com/PavanKumarc8/mcp-code-review-agent">MCP code review agent</a><span class="when">2026</span></div>
+        <p>Reviews a pull request and posts the result as a comment. The model never sees the whole repository; it asks for files, diffs and test runs through tools I wrote, and the tools decide what it may touch.</p>
+        <p class="meta">TypeScript, Model Context Protocol, Claude API, Octokit, Vitest</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">Multi-tenant messaging service</span><span class="when">2026</span></div>
+        <p>Owned at BONbLOC from start to finish: 59 REST endpoints and more than 20 WebSocket events, with each customer’s data kept apart. The code belongs to the company, so ask me how it works.</p>
+        <p class="meta">NestJS, PostgreSQL, Redis, Socket.IO, JWT</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">AI helpdesk service</span><span class="when">2026</span></div>
+        <p>A support backend several companies can share. Claude sorts each new ticket and drafts a reply; the service checks every field the model returns and falls back to safe values when it gets one wrong.</p>
+        <p class="meta">NestJS, PostgreSQL, BullMQ, Socket.IO, Claude API</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><a class="item-title" href="https://github.com/PavanKumarc8/smartconfig">smartconfig</a><span class="when">2026</span></div>
+        <p>A Python library that loads JSON, YAML or TOML settings, fills in environment variables, and refuses to start your app with a wrong type in them. 50 tests.</p>
+        <p class="meta">Python, pytest</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><a class="item-title" href="https://github.com/PavanKumarc8/Image_Caption_Generator_Using_Deep-Learning">Image captioning with attention</a><span class="when">2025</span></div>
+        <p>Describes a photo in a sentence, translates the caption, reads it aloud, and shows where the network looked.</p>
+        <p class="meta">Python, TensorFlow, Flask</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><a class="item-title" href="https://github.com/PavanKumarc8/sign-language-recognition-tensorflow">Sign language recognition</a><span class="when">2024</span></div>
+        <p>A small convolutional network that reads 24 hand signs at 82% accuracy.</p>
+        <p class="meta">Python, TensorFlow</p>
+      </li>
+    </ul>
   </section>
 
-  <section id="credentials" data-chapter data-look="white" aria-labelledby="cred-h">
-    <div class="wrap">
-      <div class="cred-top">
-        <div id="cred-lead"><h2 class="big" id="cred-h">Look these up yourself</h2></div>
-        <div class="stage" data-shape="tick" aria-hidden="true"></div>
-      </div>
-      <div id="cred-list"></div>
-    </div>
+  <section aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="item-head"><span class="item-title">Telugu audio recreation specialist, iMerit</span><span class="when">Dec 2026 – now</span></div>
+        <p>Re-create Telugu conversations from reference recordings and check each take against the QA guide.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">AI response evaluator, Handshake AI</span><span class="when">Jul 2026 – now</span></div>
+        <p>Write prompts designed to make frontier models answer wrongly, and grade answers against rubrics.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">Reviewer and Telugu annotator, Mercor</span><span class="when">Oct – Dec 2026</span></div>
+        <p>Audited AI-training recordings with timestamped feedback, and annotated Telugu textbook pages.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">Associate software engineer, BONbLOC Technologies</span><span class="when">Feb – Jun 2026</span></div>
+        <p>Owned the messaging service, built learning-platform APIs, fixed more than 15 production issues, and built the Timesheets module used across the company.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">Graduate intern, BONbLOC Technologies</span><span class="when">Aug 2025 – Feb 2026</span></div>
+        <p>APIs for AngaSetu, a government-funded platform for Anganwadi centres. Promoted on a 96% evaluation; Star of the Month.</p>
+      </li>
+    </ul>
   </section>
 
-  <section id="contact" class="contact" data-chapter data-look="teal" aria-labelledby="contact-h">
-    <div class="wrap">
-      <div class="contact-top">
-        <div>
-          <h2 class="big" id="contact-h">Need someone who reads the diff?</h2>
-          <p class="lede" id="contact-text"></p>
-          <div class="actions">
-            <a class="btn solid" id="mail"></a>
-            <button class="btn line" id="copy-mail" type="button">Copy email address</button>
-          </div>
-          <p class="contact-links">
-            <a id="c-linkedin" target="_blank" rel="noopener">LinkedIn</a>
-            <a id="c-github" target="_blank" rel="noopener">GitHub</a>
-            <span id="c-profiles"></span>
-            <button type="button" data-resume>Resume</button>
-          </p>
-        </div>
-        <div class="stage" data-shape="globe" role="img" aria-label="A globe turned to India, with pins on the cities listed here"></div>
-      </div>
-      <p class="sign" aria-hidden="true">Pavan Kumar</p>
-    </div>
+  <section aria-labelledby="res-h">
+    <h2 id="res-h">Research</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="item-head"><span class="item-title">Image Caption Generator Using Deep Learning</span><span class="when">2025</span></div>
+        <p>Accepted for oral presentation at IEEE EAIC 2025, Dr. B.R. Ambedkar NIT Jalandhar.</p>
+      </li>
+      <li class="item">
+        <div class="item-head"><span class="item-title">Patent application 202541038065</span><span class="when">2025</span></div>
+        <p>Enhanced image caption generation using CNN-LSTM with attention-guided visual context refinement. Co-inventor; filed, not yet granted. <a href="https://iprsearch.ipindia.gov.in/PublicSearch/">Search the record</a></p>
+      </li>
+    </ul>
   </section>
+
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="item-head"><span class="item-title">B.Tech, Computer Science (AI and ML)</span><span class="when">2021 – 2025</span></div>
+        <p>NRI Institute of Technology, Vijayawada. CGPA 8.84.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="cert-h">
+    <h2 id="cert-h">Certificates</h2>
+    <ul class="list compact">
+      <li><div class="item-head"><a class="item-title" href="https://verify.skilljar.com/c/vaykk9e2to5o">Claude with the Anthropic API</a><span class="when">Anthropic, 2026</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://verify.skilljar.com/c/ccbj8m2gzxfi">Introduction to Model Context Protocol</a><span class="when">Anthropic, 2026</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://verify.skilljar.com/c/xyt5u39mcuaf">Introduction to Agent Skills</a><span class="when">Anthropic, 2026</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://verify.skilljar.com/c/yocnpc9wfo5b">Claude Code in Action</a><span class="when">Anthropic, 2026</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://sforce.co/verifycerts">Certified AI Associate</a><span class="when">Salesforce, 2024</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://www.coursera.org/account/accomplishments/records/QPL6AC9UHUWS">Data Structures and Backend with Java</a><span class="when">Coursera, 2024</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://nptel.ac.in/noc/E_Certificate/NPTEL23CS127S54980431020291848">Cyber Security and Privacy</a><span class="when">NPTEL, 2023</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h">Tools</h2>
+    <ul class="list compact plain">
+      <li><div class="item-head"><span class="item-title">TypeScript, Node.js, NestJS, PostgreSQL, Redis, Socket.IO, React</span></div></li>
+      <li><div class="item-head"><span class="item-title">Python, Java, SQL, Django, Flask, TensorFlow</span></div></li>
+      <li><div class="item-head"><span class="item-title">Claude API, Model Context Protocol, adversarial testing, rubric grading</span></div></li>
+      <li><div class="item-head"><span class="item-title">Telugu (native), English and Hindi</span></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="else-h">
+    <h2 id="else-h">Elsewhere</h2>
+    <ul class="list compact">
+      <li><div class="item-head"><a class="item-title" href="https://github.com/PavanKumarc8">GitHub</a><span class="when">PavanKumarc8</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://leetcode.com/u/PavanKumarPattipu/">LeetCode</a><span class="when">PavanKumarPattipu</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://www.codechef.com/users/pavankumar1268">CodeChef</a><span class="when">pavankumar1268</span></div></li>
+      <li><div class="item-head"><a class="item-title" href="https://codeforces.com/profile/PavanKumarPattipu">Codeforces</a><span class="when">PavanKumarPattipu</span></div></li>
+    </ul>
+  </section>
+
+  <footer aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <div>
+      <p class="contact-big"><a href="mailto:pavankumar48903@gmail.com">pavankumar48903@gmail.com</a></p>
+      <button class="copy" id="copy" type="button">Copy email address</button>
+    </div>
+  </footer>
+
 </main>
-
-<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</button>
-
-<dialog class="askbox" id="ask" aria-labelledby="ask-h">
-  <div class="ask-head">
-    <h2 id="ask-h">Ask about me</h2>
-    <button class="btn icon" type="button" data-close aria-label="Close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <div class="ask-log" id="ask-log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
-  <form class="ask-form" id="ask-form">
-    <label class="sr" for="ask-input">Your question</label>
-    <input id="ask-input" autocomplete="off" maxlength="300" placeholder="Has he used Redis?">
-    <button class="btn solid" type="submit">Ask</button>
-  </form>
-</dialog>
-
-<dialog class="resume" id="resume" aria-label="Resume of Pavan Kumar Pattipu">
-  <div class="resume-stage" id="resume-stage" tabindex="0" aria-label="Resume page. Click to zoom."><p class="resume-wait">Opening the resume…</p></div>
-  <div class="resume-bar">
-    <a class="btn solid" id="resume-dl" download>Download</a>
-    <button class="btn" id="resume-share" type="button">Copy link</button>
-    <button class="btn" id="resume-zoom" type="button" aria-pressed="false">Zoom in</button>
-    <a class="btn" id="resume-open" target="_blank" rel="noopener">Open PDF</a>
-    <button class="btn" type="button" data-close>Close</button>
-  </div>
-</dialog>
-
-<div class="toast" id="toast" role="status"></div>
-
-<noscript><p class="noscript">This page needs JavaScript. You can still <a href="assets/Pavan_Kumar_Pattipu_Resume.pdf">read my resume</a> or email <a href="mailto:pavankumar48903@gmail.com">pavankumar48903@gmail.com</a>.</p></noscript>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4" type="module"></script>
+<script>
+{
+  const clock = document.getElementById("clock");
+  const fmt = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+  const tick = () => { clock.textContent = `${fmt.format(new Date()).toLowerCase()} in Vijayawada`; };
+  tick(); setInterval(tick, 30000);
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("pavankumar48903@gmail.com"); btn.textContent = "Copied"; }
+    catch { btn.textContent = "pavankumar48903@gmail.com"; }
+    setTimeout(() => { btn.textContent = "Copy email address"; }, 2000);
+  });
+}
+</script>
 </body>
 </html>
